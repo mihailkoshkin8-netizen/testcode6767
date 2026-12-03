@@ -1,24 +1,24 @@
-local coreGui = gameGetService(CoreGui)
-local tweenService = gameGetService(TweenService)
-local players = gameGetService(Players)
-local runService = gameGetService(RunService)
-local userInputService = gameGetService(UserInputService)
-local lighting = gameGetService(Lighting)
-local workspace = gameGetService(Workspace)
+local coreGui = game:GetService("CoreGui")
+local tweenService = game:GetService("TweenService")
+local players = game:GetService("Players")
+local runService = game:GetService("RunService")
+local userInputService = game:GetService("UserInputService")
+local lighting = game:GetService("Lighting")
+local workspace = game:GetService("Workspace")
 
-if coreGuiFindFirstChild(NoascriptsKeySystem) then
-  coreGui.NoascriptsKeySystemDestroy()
+if coreGui:FindFirstChild("NoascriptsKeySystem") then
+  coreGui.NoascriptsKeySystem:Destroy()
 end
 
 local color = Color3.fromRGB(170, 170, 170)
 
-local noascriptsKeySystem = Instance.new(ScreenGui)
-noascriptsKeySystem.Name = NoascriptsKeySystem
+local noascriptsKeySystem = Instance.new("ScreenGui")
+noascriptsKeySystem.Name = "NoascriptsKeySystem"
 noascriptsKeySystem.Parent = coreGui
 noascriptsKeySystem.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-local mainFrame = Instance.new(Frame)
-mainFrame.Name = MainFrame
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
 mainFrame.Parent = noascriptsKeySystem
 mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 mainFrame.BackgroundTransparency = 0.15
@@ -27,28 +27,28 @@ mainFrame.Size = UDim2.new(0, 400, 0, 200)
 mainFrame.ClipsDescendants = true
 mainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 
-local uiCorner = Instance.new(UICorner)
+local uiCorner = Instance.new("UICorner")
 uiCorner.CornerRadius = UDim.new(0, 8)
 uiCorner.Parent = mainFrame
 
-local uiStroke = Instance.new(UIStroke)
+local uiStroke = Instance.new("UIStroke")
 uiStroke.Parent = mainFrame
 uiStroke.Color = color
 uiStroke.Thickness = 1.5
 uiStroke.Transparency = 0
 
-local textLabel = Instance.new(TextLabel)
+local textLabel = Instance.new("TextLabel")
 textLabel.Parent = mainFrame
 textLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 textLabel.BackgroundTransparency = 1
 textLabel.Position = UDim2.new(0, 0, 0, 10)
 textLabel.Size = UDim2.new(1, 0, 0, 30)
 textLabel.Font = Enum.Font.GothamBold
-textLabel.Text = NOASCRIPTS HUB V1.0
+textLabel.Text = "NOASCRIPTS HUB V1.0"
 textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 textLabel.TextSize = 22
 
-local uiGradient = Instance.new(UIGradient)
+local uiGradient = Instance.new("UIGradient")
 
 uiGradient.Color = ColorSequence.new({
   ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
@@ -57,94 +57,94 @@ uiGradient.Color = ColorSequence.new({
 
 uiGradient.Parent = textLabel
 
-local textBox = Instance.new(TextBox)
+local textBox = Instance.new("TextBox")
 textBox.Parent = mainFrame
 textBox.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 textBox.BackgroundTransparency = 0.2
 textBox.Position = UDim2.new(0.1, 0, 0.4, 0)
 textBox.Size = UDim2.new(0.8, 0, 0, 40)
 textBox.Font = Enum.Font.GothamSemibold
-textBox.PlaceholderText = Enter Key Here...
+textBox.PlaceholderText = "Enter Key Here..."
 textBox.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
-textBox.Text = 
+textBox.Text = ""
 textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
 textBox.TextSize = 14
 textBox.ClearTextOnFocus = false
 
-local uiCorner2 = Instance.new(UICorner)
+local uiCorner2 = Instance.new("UICorner")
 uiCorner2.CornerRadius = UDim.new(0, 6)
 uiCorner2.Parent = textBox
 
-local uiStroke2 = Instance.new(UIStroke)
+local uiStroke2 = Instance.new("UIStroke")
 uiStroke2.Parent = textBox
 uiStroke2.Color = Color3.fromRGB(80, 80, 80)
 uiStroke2.Thickness = 1
 
-local textButton = Instance.new(TextButton)
+local textButton = Instance.new("TextButton")
 textButton.Parent = mainFrame
 textButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 textButton.Position = UDim2.new(0.1, 0, 0.7, 0)
 textButton.Size = UDim2.new(0.35, 0, 0, 35)
 textButton.Font = Enum.Font.GothamBold
-textButton.Text = Get Key
+textButton.Text = "Get Key"
 textButton.TextColor3 = Color3.fromRGB(220, 220, 220)
 textButton.TextSize = 14
 
-local uiCorner3 = Instance.new(UICorner)
+local uiCorner3 = Instance.new("UICorner")
 uiCorner3.CornerRadius = UDim.new(0, 6)
 uiCorner3.Parent = textButton
 
-local uiStroke3 = Instance.new(UIStroke)
+local uiStroke3 = Instance.new("UIStroke")
 uiStroke3.Parent = textButton
 uiStroke3.Color = Color3.fromRGB(80, 80, 80)
 uiStroke3.Thickness = 1
 
-local textButton2 = Instance.new(TextButton)
+local textButton2 = Instance.new("TextButton")
 textButton2.Parent = mainFrame
 textButton2.BackgroundColor3 = color
 textButton2.Position = UDim2.new(0.55, 0, 0.7, 0)
 textButton2.Size = UDim2.new(0.35, 0, 0, 35)
 textButton2.Font = Enum.Font.GothamBold
-textButton2.Text = Verify
+textButton2.Text = "Verify"
 textButton2.TextColor3 = Color3.fromRGB(20, 20, 20)
 textButton2.TextSize = 14
 
-local uiCorner4 = Instance.new(UICorner)
+local uiCorner4 = Instance.new("UICorner")
 uiCorner4.CornerRadius = UDim.new(0, 6)
 uiCorner4.Parent = textButton2
 
-local textLabel2 = Instance.new(TextLabel)
+local textLabel2 = Instance.new("TextLabel")
 textLabel2.Parent = mainFrame
 textLabel2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 textLabel2.BackgroundTransparency = 1
 textLabel2.Position = UDim2.new(0, 0, 0.55, 0)
 textLabel2.Size = UDim2.new(1, 0, 0, 20)
 textLabel2.Font = Enum.Font.Gotham
-textLabel2.Text = 
+textLabel2.Text = ""
 textLabel2.TextColor3 = Color3.fromRGB(255, 80, 80)
 textLabel2.TextSize = 12
 
 local renderStepped = runService.RenderStepped
 local v1
 
-local connect = renderSteppedConnect(function()
-  if coreGuiFindFirstChild(NoascriptsKeySystem) then
+local connect = renderStepped:Connect(function()
+  if coreGui:FindFirstChild("NoascriptsKeySystem") then
     local gameService = game
-    gameServiceGetService(UserInputService).MouseIconEnabled = true
+    gameService:GetService("UserInputService").MouseIconEnabled = true
 
     local gameService2 = game
-    gameService2GetService(UserInputService).MouseBehavior = Enum.MouseBehavior.Default
+    gameService2:GetService("UserInputService").MouseBehavior = Enum.MouseBehavior.Default
   elseif v1 then
-    v1Disconnect()
+    v1:Disconnect()
   end
 end)
 
 local function f1(p1, p2, p3)
-  local create = tweenServiceCreate(p1, TweenInfo.new(
+  local create = tweenService:Create(p1, TweenInfo.new(
     p3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out
   ), p2)
 
-  createPlay()
+  create:Play()
   return create
 end
 
@@ -172,33 +172,35 @@ f1(textBox, { TextTransparency = 0, BackgroundTransparency = 0.2 }, 1)
 f1(textButton, { TextTransparency = 0, BackgroundTransparency = 0 }, 1)
 f1(textButton2, { TextTransparency = 0, BackgroundTransparency = 0 }, 1)
 
-textButton.MouseEnterConnect(function()
+textButton.MouseEnter:Connect(function()
   f1(textButton, { BackgroundColor3 = Color3.fromRGB(60, 60, 60) }, 0.2)
 end)
 
-textButton.MouseLeaveConnect(function()
+textButton.MouseLeave:Connect(function()
   f1(textButton, { BackgroundColor3 = Color3.fromRGB(40, 40, 40) }, 0.2)
 end)
 
-textButton2.MouseEnterConnect(function()
+textButton2.MouseEnter:Connect(function()
   f1(textButton2, { BackgroundColor3 = Color3.fromRGB(200, 200, 200) }, 0.2)
 end)
 
-textButton2.MouseLeaveConnect(function() f1(textButton2, { BackgroundColor3 = color }, 0.2) end)
+textButton2.MouseLeave:Connect(function()
+  f1(textButton2, { BackgroundColor3 = color }, 0.2)
+end)
 
-textButton.MouseButton1ClickConnect(function()
-  textLabel2.Text = Link copied to clipboard!
+textButton.MouseButton1Click:Connect(function()
+  textLabel2.Text = "Link copied to clipboard!"
   textLabel2.TextColor3 = color
 
   if setclipboard then
-    setclipboard(httpslinkvertise.com3601903RAYjp5C0VXV7o=sharing)
+    setclipboard("https://linkvertise.com/3601903/RAYjp5C0VXV7o=sharing")
   else
-    textLabel2.Text = Your executor doesn't support clipboard copying.
+    textLabel2.Text = "Your executor doesn't support clipboard copying."
   end
 end)
 
 local function f2()
-  print(Welcome to  .. NOASCRIPTS HUB V1.0 .. ,  .. players.LocalPlayer.Name .. !)
+  print("Welcome to " .. "NOASCRIPTS HUB V1.0" .. ", " .. players.LocalPlayer.Name .. "!")
   local currentCamera = workspace.CurrentCamera
   local localPlayer = players.LocalPlayer
 
@@ -224,23 +226,23 @@ local function f2()
     Aimbot = {
       Enabled = false,
       AimKey = Enum.UserInputType.MouseButton2,
-      TargetPart = Head,
+      TargetPart = "Head",
       FOV = 150,
       ShowFOV = false,
       Prediction = 0.045,
       VisibleCheck = false,
       TeamCheck = false,
-      Method = Camera,
+      Method = "Camera",
     },
     Misc = { Fullbright = false, Crosshair = false },
   }
 
-  local noascriptsEliteMenu = Instance.new(ScreenGui)
-  noascriptsEliteMenu.Name = NoascriptsEliteMenu
+  local noascriptsEliteMenu = Instance.new("ScreenGui")
+  noascriptsEliteMenu.Name = "NoascriptsEliteMenu"
   noascriptsEliteMenu.Parent = coreGui
   noascriptsEliteMenu.ResetOnSpawn = false
 
-  local instance = Instance.new(Frame, noascriptsEliteMenu)
+  local instance = Instance.new("Frame", noascriptsEliteMenu)
   instance.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
   instance.BorderColor3 = Color3.fromRGB(45, 45, 45)
   instance.Position = UDim2.new(0.5, -275, 0.5, -200)
@@ -248,35 +250,35 @@ local function f2()
   instance.Active = true
   instance.Draggable = true
 
-  local instance2 = Instance.new(Frame, instance)
+  local instance2 = Instance.new("Frame", instance)
   instance2.BackgroundColor3 = v2.UI.Accent
   instance2.BorderSizePixel = 0
   instance2.Size = UDim2.new(1, 0, 0, 3)
 
-  local instance3 = Instance.new(TextLabel, instance)
+  local instance3 = Instance.new("TextLabel", instance)
   instance3.BackgroundTransparency = 1
   instance3.Position = UDim2.new(0, 15, 0, 5)
   instance3.Size = UDim2.new(1, -20, 0, 20)
   instance3.Font = Enum.Font.Code
-  instance3.Text = noascripts  elite_build (fps_max)
+  instance3.Text = "noascripts elite_build (fps_max)"
   instance3.TextColor3 = Color3.fromRGB(220, 220, 220)
   instance3.TextSize = 13
   instance3.TextXAlignment = Enum.TextXAlignment.Left
 
-  local instance4 = Instance.new(Frame, instance)
+  local instance4 = Instance.new("Frame", instance)
   instance4.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
   instance4.BorderColor3 = Color3.fromRGB(40, 40, 40)
   instance4.Position = UDim2.new(0, 10, 0, 35)
   instance4.Size = UDim2.new(1, -20, 1, -45)
 
-  local instance5 = Instance.new(Frame, instance4)
+  local instance5 = Instance.new("Frame", instance4)
   instance5.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
   instance5.BorderColor3 = Color3.fromRGB(40, 40, 40)
   instance5.Size = UDim2.new(0, 140, 1, 0)
 
-  Instance.new(UIListLayout, instance5).SortOrder = Enum.SortOrder.LayoutOrder
+  Instance.new("UIListLayout", instance5).SortOrder = Enum.SortOrder.LayoutOrder
 
-  local instance6 = Instance.new(Frame, instance4)
+  local instance6 = Instance.new("Frame", instance4)
   instance6.BackgroundTransparency = 1
   instance6.Position = UDim2.new(0, 140, 0, 0)
   instance6.Size = UDim2.new(1, -140, 1, 0)
@@ -284,7 +286,7 @@ local function f2()
   local v3 = {}
 
   local function f3(text, p4)
-    local instance7 = Instance.new(TextButton, instance5)
+    local instance7 = Instance.new("TextButton", instance5)
     instance7.BackgroundColor3 = p4 and Color3.fromRGB(28, 28, 28) or Color3.fromRGB(18, 18, 18)
     instance7.BorderSizePixel = 0
     instance7.Size = UDim2.new(1, 0, 0, 35)
@@ -293,31 +295,31 @@ local function f2()
     instance7.TextColor3 = p4 and v2.UI.Accent or Color3.fromRGB(140, 140, 140)
     instance7.TextSize = 13
 
-    local instance8 = Instance.new(ScrollingFrame, instance6)
+    local instance8 = Instance.new("ScrollingFrame", instance6)
     instance8.Size = UDim2.new(1, 0, 1, 0)
     instance8.BackgroundTransparency = 1
     instance8.ScrollBarThickness = 2
     instance8.Visible = p4
 
-    local instance9 = Instance.new(UIListLayout, instance8)
+    local instance9 = Instance.new("UIListLayout", instance8)
     instance9.FillDirection = Enum.FillDirection.Horizontal
     instance9.SortOrder = Enum.SortOrder.LayoutOrder
     instance9.Padding = UDim.new(0, 10)
 
-    local instance10 = Instance.new(Frame, instance8)
+    local instance10 = Instance.new("Frame", instance8)
     instance10.Size = UDim2.new(0.5, -5, 1, 0)
     instance10.BackgroundTransparency = 1
 
-    local instance11 = Instance.new(Frame, instance8)
+    local instance11 = Instance.new("Frame", instance8)
     instance11.Size = UDim2.new(0.5, -5, 1, 0)
     instance11.BackgroundTransparency = 1
 
-    Instance.new(UIListLayout, instance10).Padding = UDim.new(0, 10)
-    Instance.new(UIListLayout, instance11).Padding = UDim.new(0, 10)
+    Instance.new("UIListLayout", instance10).Padding = UDim.new(0, 10)
+    Instance.new("UIListLayout", instance11).Padding = UDim.new(0, 10)
 
     table.insert(v3, { Btn = instance7, Cont = instance8 })
 
-    instance7.MouseButton1ClickConnect(function()
+    instance7.MouseButton1Click:Connect(function()
       for _, value in ipairs(v3) do
         value.Btn.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
         value.Btn.TextColor3 = Color3.fromRGB(140, 140, 140)
@@ -334,32 +336,32 @@ local function f2()
   end
 
   local function f4(p5, p6)
-    local instance12 = Instance.new(Frame, p5)
+    local instance12 = Instance.new("Frame", p5)
     instance12.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
     instance12.BorderColor3 = Color3.fromRGB(40, 40, 40)
     instance12.Size = UDim2.new(1, 0, 0, 20)
 
-    local instance13 = Instance.new(TextLabel, instance12)
+    local instance13 = Instance.new("TextLabel", instance12)
     instance13.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
     instance13.BorderSizePixel = 0
     instance13.Position = UDim2.new(0, 10, 0, -7)
     instance13.Size = UDim2.new(0, 110, 0, 14)
     instance13.Font = Enum.Font.Code
-    instance13.Text =   .. p6 ..  
+    instance13.Text = " " .. p6 .. " "
     instance13.TextColor3 = Color3.fromRGB(210, 210, 210)
     instance13.TextSize = 12
 
-    local instance14 = Instance.new(UIListLayout, instance12)
+    local instance14 = Instance.new("UIListLayout", instance12)
     instance14.SortOrder = Enum.SortOrder.LayoutOrder
     instance14.Padding = UDim.new(0, 5)
 
-    local instance15 = Instance.new(UIPadding, instance12)
+    local instance15 = Instance.new("UIPadding", instance12)
     instance15.PaddingTop = UDim.new(0, 15)
     instance15.PaddingLeft = UDim.new(0, 10)
     instance15.PaddingRight = UDim.new(0, 10)
     instance15.PaddingBottom = UDim.new(0, 10)
 
-    instance14GetPropertyChangedSignal(AbsoluteContentSize)Connect(function()
+    instance14:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
       instance12.Size = UDim2.new(1, 0, 0, instance14.AbsoluteContentSize.Y + 25)
     end)
 
@@ -367,18 +369,18 @@ local function f2()
   end
 
   local function f5(p7, text2, p8, p9)
-    local instance16 = Instance.new(TextButton, p7)
+    local instance16 = Instance.new("TextButton", p7)
     instance16.BackgroundTransparency = 1
     instance16.Size = UDim2.new(1, 0, 0, 20)
-    instance16.Text = 
+    instance16.Text = ""
 
-    local instance17 = Instance.new(Frame, instance16)
+    local instance17 = Instance.new("Frame", instance16)
     instance17.BackgroundColor3 = v2[p8][p9] and v2.UI.Accent or Color3.fromRGB(30, 30, 30)
     instance17.BorderColor3 = Color3.fromRGB(10, 10, 10)
     instance17.Position = UDim2.new(0, 0, 0.5, -6)
     instance17.Size = UDim2.new(0, 12, 0, 12)
 
-    local instance18 = Instance.new(TextLabel, instance16)
+    local instance18 = Instance.new("TextLabel", instance16)
     instance18.BackgroundTransparency = 1
     instance18.Position = UDim2.new(0, 22, 0, 0)
     instance18.Size = UDim2.new(1, -22, 1, 0)
@@ -388,73 +390,73 @@ local function f2()
     instance18.TextSize = 12
     instance18.TextXAlignment = Enum.TextXAlignment.Left
 
-    instance16.MouseButton1ClickConnect(function()
+    instance16.MouseButton1Click:Connect(function()
       v2[p8][p9] = not v2[p8][p9]
       instance17.BackgroundColor3 = v2[p8][p9] and v2.UI.Accent or Color3.fromRGB(30, 30, 30)
     end)
   end
 
   local function f6(p10, p11, p12, p13, p14, p15, p16)
-    local instance19 = Instance.new(Frame, p10)
+    local instance19 = Instance.new("Frame", p10)
     instance19.BackgroundTransparency = 1
     instance19.Size = UDim2.new(1, 0, 0, 35)
 
-    local instance20 = Instance.new(TextLabel, instance19)
+    local instance20 = Instance.new("TextLabel", instance19)
     instance20.BackgroundTransparency = 1
     instance20.Size = UDim2.new(1, 0, 0, 15)
     instance20.Font = Enum.Font.Code
-    instance20.Text = p11 ..   .. tostring(v2[p12][p13])
+    instance20.Text = p11 .. " " .. tostring(v2[p12][p13])
     instance20.TextColor3 = Color3.fromRGB(200, 200, 200)
     instance20.TextSize = 12
     instance20.TextXAlignment = Enum.TextXAlignment.Left
 
-    local instance21 = Instance.new(TextButton, instance19)
+    local instance21 = Instance.new("TextButton", instance19)
     instance21.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
     instance21.BorderColor3 = Color3.fromRGB(15, 15, 15)
     instance21.Position = UDim2.new(0, 0, 0, 20)
     instance21.Size = UDim2.new(1, 0, 0, 8)
-    instance21.Text = 
+    instance21.Text = ""
     instance21.AutoButtonColor = false
 
-    local instance22 = Instance.new(Frame, instance21)
+    local instance22 = Instance.new("Frame", instance21)
     instance22.BackgroundColor3 = v2.UI.Accent
     instance22.BorderSizePixel = 0
-    instance22.Size = UDim2.new(math.clamp((v2[p12][p13] - p14)  (p15 - p14), 0, 1), 0, 1, 0)
+    instance22.Size = UDim2.new(math.clamp((v2[p12][p13] - p14) / (p15 - p14), 0, 1), 0, 1, 0)
 
     local v4 = false
 
     local function f7(p17)
       local mathService = math.clamp((p17.Position.X - instance21.AbsolutePosition.X)
-         instance21.AbsoluteSize.X, 0, 1)
+        / instance21.AbsoluteSize.X, 0, 1)
 
-      local v5 = p14 + (p15 - p14)  mathService
+      local v5 = p14 + (p15 - p14) * mathService
       local mathService2
 
       if not p16 then
         mathService2 = math.floor(v5)
       else
-        mathService2 = tonumber(string.format(%.3f, v5))
+        mathService2 = tonumber(string.format("%.3f", v5))
       end
 
       v2[p12][p13] = mathService2
       instance22.Size = UDim2.new(mathService, 0, 1, 0)
-      instance20.Text = p11 ..   .. tostring(mathService2)
+      instance20.Text = p11 .. " " .. tostring(mathService2)
     end
 
-    instance21.InputBeganConnect(function(input)
+    instance21.InputBegan:Connect(function(input)
       if input.UserInputType == Enum.UserInputType.MouseButton1 then
         v4 = true
         f7(input)
       end
     end)
 
-    userInputService.InputEndedConnect(function(input2)
+    userInputService.InputEnded:Connect(function(input2)
       if input2.UserInputType == Enum.UserInputType.MouseButton1 then
         v4 = false
       end
     end)
 
-    userInputService.InputChangedConnect(function(input3)
+    userInputService.InputChanged:Connect(function(input3)
       if v4 and input3.UserInputType == Enum.UserInputType.MouseMovement then
         f7(input3)
       end
@@ -462,11 +464,11 @@ local function f2()
   end
 
   local function f8(p18, text3, p19, p20, p21)
-    local instance23 = Instance.new(Frame, p18)
+    local instance23 = Instance.new("Frame", p18)
     instance23.BackgroundTransparency = 1
     instance23.Size = UDim2.new(1, 0, 0, 40)
 
-    local instance24 = Instance.new(TextLabel, instance23)
+    local instance24 = Instance.new("TextLabel", instance23)
     instance24.BackgroundTransparency = 1
     instance24.Size = UDim2.new(1, 0, 0, 15)
     instance24.Font = Enum.Font.Code
@@ -475,7 +477,7 @@ local function f2()
     instance24.TextSize = 12
     instance24.TextXAlignment = Enum.TextXAlignment.Left
 
-    local instance25 = Instance.new(TextButton, instance23)
+    local instance25 = Instance.new("TextButton", instance23)
     instance25.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
     instance25.BorderColor3 = Color3.fromRGB(45, 45, 45)
     instance25.Position = UDim2.new(0, 0, 0, 18)
@@ -494,10 +496,10 @@ local function f2()
       end
     end
 
-    instance25.MouseButton1ClickConnect(function()
+    instance25.MouseButton1Click:Connect(function()
       v6 = v6 + 1
 
-      if v6  #p21 then
+      if v6 > #p21 then
         v6 = 1
       end
 
@@ -507,11 +509,11 @@ local function f2()
   end
 
   local function f9(p22, text4, p23, p24)
-    local instance26 = Instance.new(Frame, p22)
+    local instance26 = Instance.new("Frame", p22)
     instance26.BackgroundTransparency = 1
     instance26.Size = UDim2.new(1, 0, 0, 22)
 
-    local instance27 = Instance.new(TextLabel, instance26)
+    local instance27 = Instance.new("TextLabel", instance26)
     instance27.BackgroundTransparency = 1
     instance27.Size = UDim2.new(0.6, 0, 1, 0)
     instance27.Font = Enum.Font.Code
@@ -520,7 +522,7 @@ local function f2()
     instance27.TextSize = 12
     instance27.TextXAlignment = Enum.TextXAlignment.Left
 
-    local instance28 = Instance.new(TextButton, instance26)
+    local instance28 = Instance.new("TextButton", instance26)
     instance28.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
     instance28.BorderColor3 = Color3.fromRGB(45, 45, 45)
     instance28.Position = UDim2.new(0.6, 0, 0, 0)
@@ -530,13 +532,13 @@ local function f2()
     instance28.TextColor3 = v2.UI.Accent
     instance28.TextSize = 11
 
-    instance28.MouseButton1ClickConnect(function()
-      instance28.Text = ...
+    instance28.MouseButton1Click:Connect(function()
+      instance28.Text = "..."
       v2.UI.Binding = true
     end)
 
-    userInputService.InputBeganConnect(function(input4)
-      if v2.UI.Binding and instance28.Text == ... then
+    userInputService.InputBegan:Connect(function(input4)
+      if v2.UI.Binding and instance28.Text == "..." then
         if input4.UserInputType == Enum.UserInputType.Keyboard then
           if input4.KeyCode ~= Enum.KeyCode.Unknown then
             v2[p23][p24] = input4.KeyCode
@@ -556,44 +558,45 @@ local function f2()
     end)
   end
 
-  local v7, v8 = f3(Visuals, true)
-  local v9, v10 = f3(Aimbot, false)
-  local v11 = f3(Misc, false)
-  local v12 = f4(v7, Player ESP)
+  local v7, v8 = f3("Visuals", true)
+  local v9, v10 = f3("Aimbot", false)
+  local v11 = f3("Misc", false)
+  local v12 = f4(v7, "Player ESP")
 
-  f5(v12, Master ESP Switch, Visuals, Enabled)
-  f5(v12, Draw Box, Visuals, Box)
-  f5(v12, Draw Name, Visuals, Name)
-  f5(v12, Draw Health, Visuals, Health)
-  f5(v12, Draw Distance, Visuals, Distance)
-  f5(v12, Draw Weapon, Visuals, Weapon)
-  f5(v12, Draw Skeleton, Visuals, Skeleton)
-  f5(v12, Draw Snaplines, Visuals, Tracers)
+  f5(v12, "Master ESP Switch", "Visuals", "Enabled")
+  f5(v12, "Draw Box", "Visuals", "Box")
+  f5(v12, "Draw Name", "Visuals", "Name")
+  f5(v12, "Draw Health", "Visuals", "Health")
+  f5(v12, "Draw Distance", "Visuals", "Distance")
+  f5(v12, "Draw Weapon", "Visuals", "Weapon")
+  f5(v12, "Draw Skeleton", "Visuals", "Skeleton")
+  f5(v12, "Draw Snaplines", "Visuals", "Tracers")
 
-  local v13 = f4(v8, ESP Filters)
+  local v13 = f4(v8, "ESP Filters")
 
-  f5(v13, Team Check, Visuals, TeamCheck)
-  f5(v13, Visible Check (Wall), Visuals, VisibleCheck)
+  f5(v13, "Team Check", "Visuals", "TeamCheck")
+  f5(v13, "Visible Check (Wall)", "Visuals", "VisibleCheck")
 
-  local v14 = f4(v9, Aimbot Main)
-  f5(v14, Enable Aimbot, Aimbot, Enabled)
-  f9(v14, Aim Keybind, Aimbot, AimKey)
-  f5(v14, Draw FOV Circle, Aimbot, ShowFOV)
-  f6(v14, FOV Radius, Aimbot, FOV, 10, 600, false)
-  local v15 = f4(v10, Aim Filters & Tuning)
-  f8(v15, Target Hitbox, Aimbot, TargetPart, { Head, HumanoidRootPart, Torso })
-  f6(v15, Velocity Prediction, Aimbot, Prediction, 0, 0.3, true)
+  local v14 = f4(v9, "Aimbot Main")
+  f5(v14, "Enable Aimbot", "Aimbot", "Enabled")
+  f9(v14, "Aim Keybind", "Aimbot", "AimKey")
+  f5(v14, "Draw FOV Circle", "Aimbot", "ShowFOV")
+  f6(v14, "FOV Radius", "Aimbot", "FOV", 10, 600, false)
 
-  f5(v15, Team Check, Aimbot, TeamCheck)
-  f5(v15, Visible Check, Aimbot, VisibleCheck)
+  local v15 = f4(v10, "Aim Filters & Tuning")
+  f8(v15, "Target Hitbox", "Aimbot", "TargetPart", { "Head", "HumanoidRootPart", "Torso" })
+  f6(v15, "Velocity Prediction", "Aimbot", "Prediction", 0, 0.3, true)
 
-  local v16 = f4(v11, Game Utility)
-  f9(v16, Menu Toggle Key, UI, ToggleKey)
+  f5(v15, "Team Check", "Aimbot", "TeamCheck")
+  f5(v15, "Visible Check", "Aimbot", "VisibleCheck")
 
-  f5(v16, Fullbright (Night Vision), Misc, Fullbright)
-  f5(v16, Center Crosshair, Misc, Crosshair)
+  local v16 = f4(v11, "Game Utility")
+  f9(v16, "Menu Toggle Key", "UI", "ToggleKey")
 
-  userInputService.InputBeganConnect(function(input5, p25)
+  f5(v16, "Fullbright (Night Vision)", "Misc", "Fullbright")
+  f5(v16, "Center Crosshair", "Misc", "Crosshair")
+
+  userInputService.InputBegan:Connect(function(input5, p25)
     if p25 then
       return
     end
@@ -604,16 +607,16 @@ local function f2()
     end
   end)
 
-  local circle = Drawing.new(Circle)
+  local circle = Drawing.new("Circle")
   circle.Color = v2.UI.Accent
   circle.Thickness = 1.2
   circle.Filled = false
 
-  local line = Drawing.new(Line)
+  local line = Drawing.new("Line")
   line.Thickness = 1.5
   line.Color = v2.UI.Accent
 
-  local line2 = Drawing.new(Line)
+  local line2 = Drawing.new("Line")
   line2.Thickness = 1.5
   line2.Color = v2.UI.Accent
 
@@ -621,13 +624,13 @@ local function f2()
   local v18 = {}
 
   local v19 = {
-    { Head, UpperTorso }, { UpperTorso, LowerTorso }, { UpperTorso, LeftUpperArm },
-    { LeftUpperArm, LeftLowerArm }, { LeftLowerArm, LeftHand },
-    { UpperTorso, RightUpperArm }, { RightUpperArm, RightLowerArm },
-    { RightLowerArm, RightHand }, { LowerTorso, LeftUpperLeg },
-    { LeftUpperLeg, LeftLowerLeg }, { LeftLowerLeg, LeftFoot },
-    { LowerTorso, RightUpperLeg }, { RightUpperLeg, RightLowerLeg },
-    { RightLowerLeg, RightFoot },
+    { "Head", "UpperTorso" }, { "UpperTorso", "LowerTorso" }, { "UpperTorso", "LeftUpperArm" },
+    { "LeftUpperArm", "LeftLowerArm" }, { "LeftLowerArm", "LeftHand" },
+    { "UpperTorso", "RightUpperArm" }, { "RightUpperArm", "RightLowerArm" },
+    { "RightLowerArm", "RightHand" }, { "LowerTorso", "LeftUpperLeg" },
+    { "LeftUpperLeg", "LeftLowerLeg" }, { "LeftLowerLeg", "LeftFoot" },
+    { "LowerTorso", "RightUpperLeg" }, { "RightUpperLeg", "RightLowerLeg" },
+    { "RightLowerLeg", "RightFoot" },
   }
 
   local function f10(p26)
@@ -643,9 +646,9 @@ local function f2()
       return true
     end
 
-    for _, value3 in ipairs({ Team, team, Side, side, Faction, faction }) do
-      if localPlayerGetAttribute(value3) ~= nil and p26GetAttribute(value3) ~= nil then
-        if localPlayerGetAttribute(value3) == p26GetAttribute(value3) then
+    for _, value3 in ipairs({ "Team", "team", "Side", "side", "Faction", "faction" }) do
+      if localPlayer:GetAttribute(value3) ~= nil and p26:GetAttribute(value3) ~= nil then
+        if localPlayer:GetAttribute(value3) == p26:GetAttribute(value3) then
           return true
         end
       end
@@ -658,23 +661,22 @@ local function f2()
     while task.wait(0.2) do
       local v20 = {}
 
-      for _, value4 in ipairs(playersGetPlayers()) do
-        if value4 == localPlayer then
-        else
+      for _, value4 in ipairs(players:GetPlayers()) do
+        if value4 ~= localPlayer then
           local character = value4.Character
 
           if character then
-            local humanoid = characterFindFirstChildOfClass(Humanoid)
+            local humanoid = character:FindFirstChildOfClass("Humanoid")
 
-            local humanoidRootPart = characterFindFirstChild(HumanoidRootPart)
+            local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
               or character.PrimaryPart
 
-            local head = characterFindFirstChild(Head)
+            local head = character:FindFirstChild("Head")
             local v21 = humanoid
-            local tool = characterFindFirstChildOfClass(Tool)
+            local tool = character:FindFirstChildOfClass("Tool")
 
             if humanoid then
-              v21 = humanoid.Health  0 and humanoidRootPart and head
+              v21 = humanoid.Health > 0 and humanoidRootPart and head
             end
 
             if v21 then
@@ -683,7 +685,7 @@ local function f2()
                 Hum = humanoid,
                 Root = humanoidRootPart,
                 Head = head,
-                Tool = tool and tool.Name or Hands,
+                Tool = tool and tool.Name or "Hands",
                 IsTeam = f10(value4),
                 LastVisCheck = 0,
                 IsVisCached = false,
@@ -700,7 +702,7 @@ local function f2()
   local function f11(p27)
     local v22 = tick()
 
-    if v22 - p27.LastVisCheck  0.1 then
+    if v22 - p27.LastVisCheck > 0.1 then
       p27.LastVisCheck = v22
       local position = currentCamera.CFrame.Position
       local position2 = p27.Root.Position
@@ -710,8 +712,8 @@ local function f2()
       raycastParams.FilterType = Enum.RaycastFilterType.Exclude
       raycastParams.IgnoreWater = true
 
-      local raycast = workspaceRaycast(position, position2 - position, raycastParams)
-      p27.IsVisCached = raycast == nil or raycast.InstanceIsDescendantOf(p27.Char)
+      local raycast = workspace:Raycast(position, position2 - position, raycastParams)
+      p27.IsVisCached = raycast == nil or raycast.Instance:IsDescendantOf(p27.Char)
     end
 
     return p27.IsVisCached
@@ -726,21 +728,21 @@ local function f2()
     raycastParams2.FilterType = Enum.RaycastFilterType.Exclude
     raycastParams2.IgnoreWater = true
 
-    local raycast2 = workspaceRaycast(position3, position4 - position3, raycastParams2)
-    return raycast2 == nil or raycast2.InstanceIsDescendantOf(p29)
+    local raycast2 = workspace:Raycast(position3, position4 - position3, raycastParams2)
+    return raycast2 == nil or raycast2.Instance:IsDescendantOf(p29)
   end
 
   local function f13(p30)
     if not v17[p30] then
       v17[p30] = {
-        Box = Drawing.new(Square),
-        BoxOut = Drawing.new(Square),
-        Name = Drawing.new(Text),
-        HealthBar = Drawing.new(Square),
-        HealthOut = Drawing.new(Square),
-        Dist = Drawing.new(Text),
-        Weapon = Drawing.new(Text),
-        Tracer = Drawing.new(Line),
+        Box = Drawing.new("Square"),
+        BoxOut = Drawing.new("Square"),
+        Name = Drawing.new("Text"),
+        HealthBar = Drawing.new("Square"),
+        HealthOut = Drawing.new("Square"),
+        Dist = Drawing.new("Text"),
+        Weapon = Drawing.new("Text"),
+        Tracer = Drawing.new("Line"),
         Skeleton = {},
       }
 
@@ -770,7 +772,7 @@ local function f2()
       v23.Tracer.Thickness = 1
 
       for i = 1, #v19 do
-        table.insert(v23.Skeleton, Drawing.new(Line))
+        table.insert(v23.Skeleton, Drawing.new("Line"))
       end
     end
 
@@ -792,20 +794,20 @@ local function f2()
     end
   end
 
-  players.PlayerRemovingConnect(function(player)
+  players.PlayerRemoving:Connect(function(player)
     if v17[player] then
       local v24 = v17[player]
-      v24.BoxRemove()
-      v24.BoxOutRemove()
-      v24.NameRemove()
-      v24.HealthBarRemove()
-      v24.HealthOutRemove()
-      v24.DistRemove()
-      v24.WeaponRemove()
-      v24.TracerRemove()
+      v24.Box:Remove()
+      v24.BoxOut:Remove()
+      v24.Name:Remove()
+      v24.HealthBar:Remove()
+      v24.HealthOut:Remove()
+      v24.Dist:Remove()
+      v24.Weapon:Remove()
+      v24.Tracer:Remove()
 
       for _, value6 in ipairs(v24.Skeleton) do
-        value6Remove()
+        value6:Remove()
       end
 
       v17[player] = nil
@@ -814,24 +816,22 @@ local function f2()
 
   local function f15()
     local fov = v2.Aimbot.FOV
-    local getMouseLocation = userInputServiceGetMouseLocation()
+    local getMouseLocation = userInputService:GetMouseLocation()
     local v25
 
     for key, value7 in pairs(v18) do
-      if v2.Aimbot.TeamCheck and value7.IsTeam then
-      else
-        local findFirstChild = value7.CharFindFirstChild(v2.Aimbot.TargetPart) or value7.Head
+      if not (v2.Aimbot.TeamCheck and value7.IsTeam) then
+        local findFirstChild = value7.Char:FindFirstChild(v2.Aimbot.TargetPart) or value7.Head
 
         if findFirstChild then
-          if v2.Aimbot.VisibleCheck and not f12(findFirstChild, value7.Char) then
-          else
-            local v26, v27 = currentCameraWorldToViewportPoint(findFirstChild.Position
-              + value7.Root.Velocity  v2.Aimbot.Prediction)
+          if not (v2.Aimbot.VisibleCheck and not f12(findFirstChild, value7.Char)) then
+            local v26, v27 = currentCamera:WorldToViewportPoint(findFirstChild.Position
+              + value7.Root.Velocity * v2.Aimbot.Prediction)
 
-            if v27 and v26.Z  0 then
+            if v27 and v26.Z > 0 then
               local magnitude = (Vector2.new(v26.X, v26.Y) - getMouseLocation).Magnitude
 
-              if magnitude  fov then
+              if magnitude < fov then
                 v25 = key
                 fov = magnitude
               end
@@ -846,8 +846,8 @@ local function f2()
 
   local v28
 
-  runService.RenderSteppedConnect(function()
-    local getMouseLocation2 = userInputServiceGetMouseLocation()
+  runService.RenderStepped:Connect(function()
+    local getMouseLocation2 = userInputService:GetMouseLocation()
     circle.Visible = v2.Aimbot.Enabled and v2.Aimbot.ShowFOV
 
     if circle.Visible then
@@ -860,7 +860,7 @@ local function f2()
 
     if line.Visible then
       local vector = Vector2.new(
-        currentCamera.ViewportSize.X  2, currentCamera.ViewportSize.Y  2
+        currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2
       )
 
       line.From = Vector2.new(vector.X - 8, vector.Y)
@@ -879,11 +879,11 @@ local function f2()
     if v2.Aimbot.Enabled then
       local isMouseButtonPressed = false
 
-      if typeof(v2.Aimbot.AimKey) == EnumItem then
+      if typeof(v2.Aimbot.AimKey) == "EnumItem" then
         if v2.Aimbot.AimKey.EnumType == Enum.UserInputType then
-          isMouseButtonPressed = userInputServiceIsMouseButtonPressed(v2.Aimbot.AimKey)
+          isMouseButtonPressed = userInputService:IsMouseButtonPressed(v2.Aimbot.AimKey)
         elseif v2.Aimbot.AimKey.EnumType == Enum.KeyCode then
-          isMouseButtonPressed = userInputServiceIsKeyDown(v2.Aimbot.AimKey)
+          isMouseButtonPressed = userInputService:IsKeyDown(v2.Aimbot.AimKey)
         end
       end
 
@@ -891,20 +891,20 @@ local function f2()
         if v28 then
           local v29 = v18[v28]
 
-          if not v29 or v2.Aimbot.TeamCheck and v29.IsTeam then
+          if not v29 or (v2.Aimbot.TeamCheck and v29.IsTeam) then
             v28 = nil
           else
-            local findFirstChild2 = v29.CharFindFirstChild(v2.Aimbot.TargetPart) or v29.Head
+            local findFirstChild2 = v29.Char:FindFirstChild(v2.Aimbot.TargetPart) or v29.Head
 
             if v2.Aimbot.VisibleCheck and not f12(findFirstChild2, v29.Char) then
               v28 = nil
             else
-              local v30, v31 = currentCameraWorldToViewportPoint(findFirstChild2.Position
-                + v29.Root.Velocity  v2.Aimbot.Prediction)
+              local v30, v31 = currentCamera:WorldToViewportPoint(findFirstChild2.Position
+                + v29.Root.Velocity * v2.Aimbot.Prediction)
 
               local magnitude2 = (Vector2.new(v30.X, v30.Y) - getMouseLocation2).Magnitude
 
-              if not v31 or magnitude2  v2.Aimbot.FOV  1.5 then
+              if not v31 or magnitude2 > v2.Aimbot.FOV * 1.5 then
                 v28 = nil
               end
             end
@@ -918,10 +918,10 @@ local function f2()
         if v28 and v18[v28] then
           local v32 = v18[v28]
 
-          local v33 = (v32.CharFindFirstChild(v2.Aimbot.TargetPart) or v32.Head).Position
-            + v32.Root.Velocity  v2.Aimbot.Prediction
+          local v33 = (v32.Char:FindFirstChild(v2.Aimbot.TargetPart) or v32.Head).Position
+            + v32.Root.Velocity * v2.Aimbot.Prediction
 
-          local v34 = { currentCameraWorldToViewportPoint(v33) }
+          local v34 = { currentCamera:WorldToViewportPoint(v33) }
 
           if v34[2] then
             currentCamera.CFrame = CFrame.lookAt(currentCamera.CFrame.Position, v33)
@@ -944,30 +944,31 @@ local function f2()
       elseif v2.Visuals.VisibleCheck and not f11(value8) then
         f14(v35)
       else
-        local v36, v37 = currentCameraWorldToViewportPoint(value8.Root.Position)
+        local v36, v37 = currentCamera:WorldToViewportPoint(value8.Root.Position)
 
         if not v37 then
           f14(v35)
         else
-          local worldToViewportPoint = currentCameraWorldToViewportPoint(value8.Head.Position
+          local worldToViewportPoint = currentCamera:WorldToViewportPoint(value8.Head.Position
             + Vector3.new(0, 0.5, 0))
 
-          local worldToViewportPoint2 = currentCameraWorldToViewportPoint(value8.Root.Position
+          local worldToViewportPoint2 = currentCamera:WorldToViewportPoint(value8.Root.Position
             - Vector3.new(0, 3, 0))
 
           local mathService3 = math.abs(worldToViewportPoint.Y - worldToViewportPoint2.Y)
-          local v38 = mathService3  0.65
+          local v38 = mathService3 * 0.65
 
           local color2 = value8.IsTeam and Color3.new(0, 1, 0)
-            or v28 == key2 and Color3.new(1, 0, 0) or v2.UI.Accent
+            or (v28 == key2 and Color3.new(1, 0, 0))
+            or v2.UI.Accent
 
           if v2.Visuals.Box then
             v35.BoxOut.Visible = true
             v35.Box.Visible = true
             v35.BoxOut.Size = Vector2.new(v38, mathService3)
-            v35.BoxOut.Position = Vector2.new(v36.X - v38  2, worldToViewportPoint.Y)
+            v35.BoxOut.Position = Vector2.new(v36.X - v38 / 2, worldToViewportPoint.Y)
             v35.Box.Size = Vector2.new(v38, mathService3)
-            v35.Box.Position = Vector2.new(v36.X - v38  2, worldToViewportPoint.Y)
+            v35.Box.Position = Vector2.new(v36.X - v38 / 2, worldToViewportPoint.Y)
             v35.Box.Color = color2
           else
             v35.Box.Visible = false
@@ -987,16 +988,16 @@ local function f2()
             v35.HealthOut.Visible = true
             v35.HealthBar.Visible = true
 
-            local v39 = value8.Hum.Health  value8.Hum.MaxHealth
+            local v39 = value8.Hum.Health / value8.Hum.MaxHealth
 
             v35.HealthOut.Size = Vector2.new(3, mathService3)
-            v35.HealthOut.Position = Vector2.new(v36.X - v38  2 - 5, worldToViewportPoint.Y)
-            v35.HealthBar.Size = Vector2.new(1, mathService3  v39)
+            v35.HealthOut.Position = Vector2.new(v36.X - v38 / 2 - 5, worldToViewportPoint.Y)
+            v35.HealthBar.Size = Vector2.new(1, mathService3 * v39)
 
-            v35.HealthBar.Position = Vector2.new(v36.X - v38  2 - 4, worldToViewportPoint.Y
-              + mathService3  (1 - v39))
+            v35.HealthBar.Position = Vector2.new(v36.X - v38 / 2 - 4, worldToViewportPoint.Y
+              + mathService3 * (1 - v39))
 
-            v35.HealthBar.Color = Color3.fromHSV(v39  0.3, 1, 1)
+            v35.HealthBar.Color = Color3.fromHSV(v39 * 0.3, 1, 1)
           else
             v35.HealthOut.Visible = false
             v35.HealthBar.Visible = false
@@ -1006,7 +1007,7 @@ local function f2()
             local mathService4 = math.floor((currentCamera.CFrame.Position - value8.Root.Position).Magnitude)
 
             v35.Dist.Visible = true
-            v35.Dist.Text = tostring(mathService4) ..  st
+            v35.Dist.Text = tostring(mathService4) .. " st"
             v35.Dist.Color = Color3.new(1, 1, 1)
             v35.Dist.Position = Vector2.new(v36.X, worldToViewportPoint.Y + mathService3 + 2)
           else
@@ -1029,7 +1030,7 @@ local function f2()
             v35.Tracer.Color = color2
 
             v35.Tracer.From = Vector2.new(
-              currentCamera.ViewportSize.X  2, currentCamera.ViewportSize.Y
+              currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y
             )
 
             v35.Tracer.To = Vector2.new(v36.X, worldToViewportPoint2.Y)
@@ -1039,12 +1040,12 @@ local function f2()
 
           if v2.Visuals.Skeleton then
             for index2, value9 in ipairs(v19) do
-              local findFirstChild3 = value8.CharFindFirstChild(value9[1])
-              local findFirstChild4 = value8.CharFindFirstChild(value9[2])
+              local findFirstChild3 = value8.Char:FindFirstChild(value9[1])
+              local findFirstChild4 = value8.Char:FindFirstChild(value9[2])
 
               if findFirstChild3 and findFirstChild4 then
-                local v40, v41 = currentCameraWorldToViewportPoint(findFirstChild3.Position)
-                local v42, v43 = currentCameraWorldToViewportPoint(findFirstChild4.Position)
+                local v40, v41 = currentCamera:WorldToViewportPoint(findFirstChild3.Position)
+                local v42, v43 = currentCamera:WorldToViewportPoint(findFirstChild4.Position)
 
                 if v41 and v43 then
                   v35.Skeleton[index2].Visible = true
@@ -1080,9 +1081,9 @@ local function f2()
   end)
 end
 
-textButton2.MouseButton1ClickConnect(function()
-  if textBox.Text == HUMANOID-UNLIMITED-2026 then
-    textLabel2.Text = Key Validated! Loading Noascripts Hub...
+textButton2.MouseButton1Click:Connect(function()
+  if textBox.Text == "HUMANOID-UNLIMITED-2026" then
+    textLabel2.Text = "Key Validated! Loading Noascripts Hub..."
     textLabel2.TextColor3 = Color3.fromRGB(80, 255, 80)
 
     f1(mainFrame, { Position = UDim2.new(0.5, 0, 0.4, 0), BackgroundTransparency = 1 }, 1)
@@ -1094,17 +1095,17 @@ textButton2.MouseButton1ClickConnect(function()
     f1(textLabel2, { TextTransparency = 1 }, 1)
 
     task.wait(1)
-    noascriptsKeySystemDestroy()
+    noascriptsKeySystem:Destroy()
     f2()
   else
-    textLabel2.Text = Invalid Key! Please try again.
+    textLabel2.Text = "Invalid Key! Please try again."
     textLabel2.TextColor3 = Color3.fromRGB(255, 80, 80)
 
     local position5 = mainFrame.Position
 
-    f1(mainFrame, { Position = position5 + UDim2.new(0, 10, 0, 0) }, 0.05).CompletedWait()
-    f1(mainFrame, { Position = position5 - UDim2.new(0, 10, 0, 0) }, 0.05).CompletedWait()
-    f1(mainFrame, { Position = position5 + UDim2.new(0, 5, 0, 0) }, 0.05).CompletedWait()
+    f1(mainFrame, { Position = position5 + UDim2.new(0, 10, 0, 0) }, 0.05).Completed:Wait()
+    f1(mainFrame, { Position = position5 - UDim2.new(0, 10, 0, 0) }, 0.05).Completed:Wait()
+    f1(mainFrame, { Position = position5 + UDim2.new(0, 5, 0, 0) }, 0.05).Completed:Wait()
     f1(mainFrame, { Position = position5 }, 0.05)
   end
 end)
